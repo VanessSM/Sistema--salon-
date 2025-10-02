@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Productos en Venta - Oleo Salón</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+    --sidebar-bg: #2e1a1a;
+    --sidebar-hover: #3b2222;
+    --sidebar-text: #fbeee6;
+    --main-bg: #fdf6f6;
+    --card-bg: #fff;
+    --card-shadow: rgba(0,0,0,0.1);
+    --accent-color: #d38f7d;
+    --accent-hover: #c57765;
+    --btn-edit: #8f5e5e;
+    --btn-delete: #b14a4a;
+}
+
+/* Reset */
+* { box-sizing: border-box; margin:0; padding:0; font-family: 'Montserrat', sans-serif; }
+
+/* Layout */
+body { display: flex; min-height: 100vh; background-color: var(--main-bg); }
+
+/* Sidebar */
+.sidebar { width: 250px; background: var(--sidebar-bg); color: var(--sidebar-text); display: flex; flex-direction: column; transition: all 0.3s ease; }
+.sidebar.collapsed { width: 70px; }
+.sidebar h2 { text-align: center; padding: 20px; font-size: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); white-space: nowrap; }
+.sidebar a { padding: 15px 20px; text-decoration: none; color: var(--sidebar-text); display: flex; align-items: center; transition: background 0.3s ease; white-space: nowrap; }
+.sidebar a:hover { background: var(--sidebar-hover); }
+.sidebar a i { margin-right: 10px; min-width: 20px; text-align: center; }
+.toggle-btn { background: none; border: none; color: var(--sidebar-text); font-size: 20px; cursor: pointer; margin: 10px; align-self: flex-end; }
+
+/* Main content */
+.main { flex: 1; padding: 20px 40px; overflow-y: auto; transition: all 0.3s ease; }
+
+/* Header */
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.header h1 { font-size: 28px; color: #3b2222; }
+.header .user { font-size: 16px; color: #6b4a4a; }
+
+/* Formulario de producto */
+.form-producto { background: var(--card-bg); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px var(--card-shadow); margin-bottom: 40px; }
+.form-producto label { font-weight: bold; margin-bottom: 5px; display: block; }
+.form-producto input, .form-producto textarea, .form-producto select { width: 100%; padding: 8px; margin-bottom: 15px; border-radius: 6px; border: 1px solid #ccc; }
+.form-producto button { background: var(--accent-color); color: #fff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: background 0.3s ease; }
+.form-producto button:hover { background: var(--accent-hover); }
+
+/* Productos en tarjetas */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 20px; }
+.producto-card { background: var(--card-bg); border-radius: 12px; box-shadow: 0 4px 12px var(--card-shadow); overflow: hidden; display: flex; flex-direction: column; }
+.producto-card img { width: 100%; height: 180px; object-fit: cover; }
+.producto-card .card-body { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+.producto-card .card-body h5 { font-size: 18px; color: #3b2222; margin-bottom: 5px; }
+.producto-card .card-body p { flex: 1; font-size: 14px; color: #6b4a4a; margin-bottom: 5px; }
+.producto-card .card-body .precio { font-weight: bold; color: var(--accent-color); margin-bottom: 10px; }
+.producto-card .card-body .badge { background: var(--accent-color); color: #fff; }
+
+.card-footer { display: flex; justify-content: space-around; padding: 10px; background: #f9f7f7; }
+.card-footer a { text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 14px; color: #fff; transition: background 0.3s ease; }
+.card-footer a.btn-primary { background: var(--btn-edit); }
+.card-footer a.btn-primary:hover { background: #7a4e4e; }
+.card-footer a.btn-danger { background: var(--btn-delete); }
+.card-footer a.btn-danger:hover { background: #a03a3a; }
+
+footer { text-align: center; margin-top: 40px; font-size: 14px; color: #888; }
+
+/* Responsive */
+@media (max-width:768px){.sidebar{position:absolute;left:-250px;height:100%;z-index:1000;}.sidebar.show{left:0;}}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+    <button class="toggle-btn" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+    <h2>Oleo</h2>
+    <a href="{% url 'paneladmin:panel' %}"><i class="fa fa-home"></i> <span class="link-text">Dashboard</span></a>
+    <a href="{% url 'paneladmin:inventario' %}"><i class="fa fa-boxes"></i> <span class="link-text">Inventario</span></a>
+    <a href="{% url 'paneladmin:productos_venta' %}"><i class="fa fa-shopping-cart"></i> <span class="link-text">Productos</span></a>
+    <a href="#"><i class="fa fa-chart-line"></i> <span class="link-text">Estadísticas</span></a>
+    <a href="{% url 'usuarios:logout' %}"><i class="fa fa-sign-out-alt"></i> <span class="link-text">Cerrar sesión</span></a>
+
+</div>
+
+<!-- Main content -->
+<div class="main">
+    <div class="header">
+        <h1>Productos en Venta</h1>
+        <div class="user">Administrador</div>
+    </div>
+
+    <!-- Formulario -->
+    <form action="" method="POST" enctype="multipart/form-data" class="form-producto">
+        {% csrf_token %}
+        <h3>Agregar Producto</h3>
+        <label>Nombre</label>
+        <input type="text" name="nombre" required>
+        <label>Descripción</label>
+        <textarea name="descripcion"></textarea>
+        <label>Stock</label>
+        <input type="number" name="stock" min="0" required>
+        <label>Precio</label>
+        <input type="number" name="precio" step="0.01" required>
+        <label>Categoría</label>
+        <select name="categoria">
+            <option>Shampoos</option>
+            <option>Mascarillas</option>
+            <option>Serums</option>
+            <option>Ceras</option>
+            <option>Sprays</option>
+        </select>
+        <label>Imagen</label>
+        <input type="file" name="imagen" accept="image/*">
+        <button type="submit">Guardar Producto</button>
+    </form>
+
+    <hr>
+
+    <!-- Lista de productos -->
+    <div class="product-grid">
+        {% for producto in productos %}
+<div class="product-card">
+    {% if producto.imagen %}
+    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+    {% else %}
+    <img src="{% static 'clientes/imagenes/default.png' %}" alt="Imagen no disponible">
+    {% endif %}
+    <h3>{{ producto.nombre }}</h3>
+    <p>{{ producto.descripcion }}</p>
+    <p>Precio: ${{ producto.precio }}</p>
+</div>
+{% empty %}
+<p>No hay productos disponibles.</p>
+{% endfor %}
+
+        
+    </div>
+
+    <footer>&copy; 2025 Oleo Salón. Todos los derechos reservados.</footer>
+</div>
+
+<script>
+function toggleSidebar(){
+    const sidebar = document.getElementById('sidebar');
+    sidebar.classList.toggle('collapsed');
+}
+</script>
+
+</body>
+</html>

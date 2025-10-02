@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>OLEO - Servicios</title>
+    <link rel="stylesheet" href="{% static 'css/inicio.css' %}">
+    <link rel="stylesheet" href="{% static 'css/servicios.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+    <div class="top-bar">
+        <span>📞 +52 722 449 5642</span>
+        <span class="social-icons">
+            <i>🔗</i><i>🔗</i><i>🔗</i><i>🔗</i>
+        </span>
+    </div>
+
+    <!-- Header de navegación -->
+    <header>
+      <div class="logo"><strong>OLEO</strong> <span>Salón & Nails</span></div>
+        <nav>
+            <a href="{% url 'clientes:inicio' %}">Inicio</a>
+            <a href="{% url 'clientes:servicios' %}">Servicios</a>
+        </nav>
+
+    </header>
+
+    <!-- Sección de Servicios -->
+    <section class="services-section">
+        <h1>Nuestros Servicios</h1>
+
+        <!-- Categoría: Uñas -->
+        <h2 class="category-title">Uñas</h2>
+        <div class="service-container">
+            <div class="service-card">
+                <img src="{% static 'imagenes/gel.jpg' %}" alt="Manicure">
+                <h3>Manicure</h3>
+                <p>Servicio de manicure profesional con diseños personalizados.</p>
+            </div>
+            <div class="service-card">
+                <img src="{% static 'imagenes/p.jpg' %}" alt="Pedicure">
+                <h3>Pedicure</h3>
+                <p>Cuidado y embellecimiento de tus pies con técnicas modernas.</p>
+            </div>
+            <div class="service-card">
+                <img src="{% static 'imagenes/so.jpg' %}" alt="Postisas">
+                <h3>Soft gel</h3>
+                <p>Método de extensión de uñas mediante tips.</p>
+            </div>
+            <div class="service-card">
+                <img src="{% static 'imagenes/spa.png' %}" alt="spa">
+                <h3>Manicure SPA</h3>
+                <p>Limpieza profunda, exfoliación, hidratación, masajes relajantes y cuidado de uñas.</p>
+            </div>
+        </div>
+
+        <!-- Categoría: Efectos -->
+        <h2 class="category-title">Efectos</h2>
+        <div class="service-container">
+            <div class="service-card">
+                <img src="{% static 'imagenes/Efecto.jpg' %}" alt="Balayage">
+                <h3>Balayage</h3>
+                <p>Iluminación de cabello con técnica balayage y tonos personalizados.</p>
+            </div>
+            <div class="service-card">
+                <img src="{% static 'imagenes/LI.jpg' %}" alt="Luzes">
+                <h3>Luzes</h3>
+                <p>Reflejos y mechas para dar luminosidad y dimensión a tu cabello.</p>
+            </div>
+            <div class="service-card">
+                <img src="{% static 'imagenes/pl.jpg' %}" alt="Platinados">
+                <h3>Platinados</h3>
+                <p>Descubre la belleza de los reflejos plateados.</p>
+            </div>
+        </div>
+
+        <!-- Categoría: Peinados -->
+        <h2 class="category-title">Peinados</h2>
+        <div class="service-container">
+            <div class="service-card">
+                <img src="{% static 'imagenes/peinado.jpg' %}" alt="Peinado Elegante">
+                <h3>Peinado Elegante</h3>
+                <p>Peinados sofisticados para eventos especiales.</p>
+            </div>
+            <div class="service-card">
+                <img src="{% static 'imagenes/pp.jpg' %}" alt="Ondas">
+                <h3>Ondas</h3>
+                <p>Ondas suaves que realzan tu estilo con elegancia y movimiento.</p>
+            </div>
+        </div>
+
+        <!-- Categoría: Tratamientos -->
+        <h2 class="category-title">Tratamientos</h2>
+        <div class="service-container">
+            <div class="service-card">
+                <img src="{% static 'imagenes/tratamiento.png' %}" alt="Nanoplastia">
+                <h3>Nanoplastia</h3>
+                <p>Reparación intensa para devolver brillo y suavidad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Reserva -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 class="mb-4 text-center">Reservar Cita</h3>
+            <form id="bookingForm" method="POST" action="/" class="row g-3">
+                {% csrf_token %}
+                <div class="col-12">
+                    <label for="nombre" class="form-label">Nombre completo</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" required>
+                </div>
+                <div class="col-12">
+                    <label for="telefono" class="form-label">Número de WhatsApp</label>
+                    <input type="tel" class="form-control" id="telefono" name="telefono" required>
+                </div>
+                <div class="col-12">
+                    <label for="servicio" class="form-label">Servicio</label>
+                    <select name="servicio" id="servicio" class="form-select" required>
+                        <option value="Corte de cabello de dama">Corte de cabello de dama</option>
+                        <option value="Corte de cabello de caballero">Corte de cabello de caballero</option>
+                        <option value="Tratamiento Capilar">Tratamiento capilar</option>
+                        <option value="Retoque">Retoque</option>
+                        <option value="Tinte">Tinte</option>
+                        <option value="Efecto de color">Efecto de color</option>
+                        <option value="Pedicure">Pedicure</option>
+                        <option value="Manicure">Manicure</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div id="otro-servicio-container" class="col-12" style="display: none;">
+                    <label for="otro_servicio" class="form-label">Otro servicio (describa)</label>
+                    <input type="text" class="form-control" id="otro_servicio" name="otro_servicio" placeholder="Describa el servicio">
+                </div>
+                <div class="col-md-6">
+                    <label for="fecha" class="form-label">Fecha</label>
+                    <input type="date" class="form-control" id="fecha" name="fecha" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="hora" class="form-label">Hora</label>
+                    <input type="time" class="form-control" id="hora" name="hora" required>
+                </div>
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-primary px-4">Confirmar cita</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+<script>
+    const modal = document.getElementById("bookingModal");
+    const closeBtn = document.querySelector(".close-btn");
+    const reserveButtons = document.querySelectorAll(".btn-service");
+
+    reserveButtons.forEach(button => {
+        button.addEventListener("click", (e) => {
+            if (button.type !== "submit") {
+                e.preventDefault();
+                modal.style.display = "flex";
+            }
+        });
+    });
+
+    closeBtn.onclick = () => {
+        modal.style.display = "none";
+    };
+
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    };
+
+    function mostrarOtroServicio() {
+        const servicioSelect = document.getElementById("servicio");
+        const otroContainer = document.getElementById("otro-servicio-container");
+        otroContainer.style.display = servicioSelect.value === "Otro" ? "block" : "none";
+    }
+
+    document.getElementById("servicio").addEventListener("change", mostrarOtroServicio);
+</script>
+
+<footer class="footer mt-5 text-center py-3 bg-light">
+    <p>&copy; 2025 OLEO Salón de Belleza. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>

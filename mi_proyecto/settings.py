@@ -11,9 +11,30 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+import os
+
+
+from pathlib import Path
+import os
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, "static"),  # carpeta global "static"
+]
+
+
+LOGIN_REDIRECT_URL = "/clientes/productos/"  # por defecto usuarios
+LOGOUT_REDIRECT_URL = "/usuarios/login/"
+
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
+
 
 
 # Quick-start development settings - unsuitable for production
@@ -37,10 +58,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'usuarios',       # Agrega esta línea
-    'productos',      # Agrega esta línea
-    'admin_panel',    # Agrega esta línea
+    'paneladmin',  
+    'admin_panel', 
+    'clientes', 
+    'usuarios', 
+          
 ]
+
+LOGIN_REDIRECT_URL = "/paneladmin/panel/"
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -51,6 +77,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
 
 ROOT_URLCONF = 'mi_proyecto.urls'
 
@@ -77,10 +104,23 @@ WSGI_APPLICATION = 'mi_proyecto.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'oleo_salon',     # 👈 el nombre que pusiste en Workbench
+        'USER': 'root',                # o tu usuario de MySQL
+        'PASSWORD': '12345',     # tu clave
+        'HOST': '127.0.0.1',           # localhost (Workbench usa este host)
+        'PORT': '3306',                # puerto por defecto de MySQL
     }
 }
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'vanessaserrano.t1@gmail.com'
+EMAIL_HOST_PASSWORD = 'aksz zips wvab qysh'
+
+
 
 
 # Password validation
@@ -117,9 +157,14 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+
+

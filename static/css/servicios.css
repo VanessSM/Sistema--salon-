@@ -1,0 +1,73 @@
+.services-section {
+    padding: 50px;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fff;
+    color: #333;
+}
+
+.services-section h1 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #080808;
+}
+
+.category-title {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #171717;
+}
+
+.service-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.service-card {
+    background: #fff4f4;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    width: calc(25% - 20px); /* 4 por fila en PC */
+    min-width: 210px;
+    transition: transform 0.3s ease;
+    text-align: center;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card img {
+    width: 100%;
+    height: 270px; /* 🔹 Ajusta este número a lo que necesites */
+    object-fit: cover; /* Mantiene la imagen recortada proporcional */
+}
+
+
+
+.service-card h3 {
+    font-size: 18px;
+    margin: 10px 0 5px;
+    color: #100f0f;
+}
+
+.service-card p {
+    font-size: 14px;
+    padding: 0 10px 15px;
+    color: #000000;
+}
+
+@media (max-width: 768px) {
+    .service-card {
+        width: calc(50% - 20px); /* 2 por fila en tablet */
+    }
+}
+
+@media (max-width: 480px) {
+    .service-card {
+        width: 100%; /* 1 por fila en móvil */
+    }
+}

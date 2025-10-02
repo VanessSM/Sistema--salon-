@@ -1,0 +1,125 @@
+.admin-header {
+  background-color: #ffeded; /* Rosa claro */
+  color: #333; /* Letras gris oscuro */
+}
+
+.admin-header h2 {
+  color: #ff9999; /* Título gris oscuro */
+}
+
+.admin-header a,
+.admin-header i {
+  color: #100f0f; /* Enlaces e íconos gris oscuro */
+}
+
+
+.nav-right i {
+  margin-left: 20px;
+  font-size: 1.2em;
+  cursor: pointer;
+}
+
+.admin-welcome {
+  display: flex;
+  align-items: center;
+  padding: 30px;
+  background-color: white;
+  border-bottom: 1px solid #ddd;
+  gap: 20px;
+}
+
+.admin-photo {
+  width: 80px;
+  height: 80px;
+  aspect-ratio: 1 / 1; /* Garantiza forma cuadrada */
+  object-fit: cover;
+  cursor: pointer;
+  border: 3px solid #0f0e0e;
+  border-radius: 50%; /* Círculo perfecto */
+  overflow: hidden; /* Evita que sobresalga la imagen */
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.admin-photo:hover {
+  transform: scale(1.1);
+  border-color: #232122;
+}
+
+.admin-text h3 {
+  margin: 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.admin-text small {
+  color: #666;
+}
+
+.admin-panel {
+  padding: 30px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.admin-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.admin-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.admin-card i {
+  color: #2a1f1fde;
+  margin-bottom: 10px;
+  transition: transform 0.3s;
+}
+
+.admin-card:hover i {
+  transform: scale(1.2);
+}
+
+.admin-card h5 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+}
+
+.admin-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid #ffeded; /* Contorno negro */
+}
+.admin-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  border-color: #e2acb5; /* Rosa pastel en hover */
+}
+
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #777;
+}
+
+/* Oculta el input file */
+#adminPhoto {
+  display: none;
+}

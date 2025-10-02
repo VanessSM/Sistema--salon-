@@ -1,0 +1,50 @@
+/* Estilos del formulario */
+.form-producto {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Estilo de las tarjetas de producto */
+.producto-card {
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s ease-in-out;
+}
+
+.producto-card:hover {
+    transform: scale(1.03);
+}
+
+.producto-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.precio {
+    color: #28a745;
+    font-size: 1.2em;
+}
+
+
+.producto-card img {
+    width: 250px;       /* ancho fijo */
+    height: 250px;      /* alto fijo */
+    object-fit: cover;  /* recorta la imagen para cubrir el área sin deformar */
+    border-radius: 8px; /* opcional: bordes redondeados */
+    display: block;
+    margin: 0 auto;
+}
+.producto-card img {
+    width: 100%;          /* que ocupe todo el ancho del contenedor */
+    height: 250px;        /* altura fija */
+    object-fit: cover;
+    border-radius: 8px;
+}
+.modal-backdrop {
+  z-index: 1050 !important;
+}
+
+.modal {
+  z-index: 1055 !important;
+}
